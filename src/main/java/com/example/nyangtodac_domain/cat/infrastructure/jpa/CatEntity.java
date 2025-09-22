@@ -1,6 +1,8 @@
 package com.example.nyangtodac_domain.cat.infrastructure.jpa;
 
+import com.example.nyangtodac_domain.cat.domain.Cat;
 import com.example.nyangtodac_domain.cat.domain.EquippedItems;
+import com.example.nyangtodac_domain.cat.domain.Item;
 import com.example.nyangtodac_domain.product.infrastructure.jpa.ProductItemEntity;
 import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import jakarta.persistence.CascadeType;
@@ -43,6 +45,11 @@ public class CatEntity {
     public CatEntity(UserEntity userEntity, String name) {
         this.userEntity = userEntity;
         this.name = name;
+    }
+
+    public Cat toDomain() {
+        List<Item> items = itemEntities.stream().map(ItemEntity::toDomain).toList();
+        return new Cat(userEntity.toDomain(), name, items, new EquippedItems(items));
     }
 
     public ItemEntity purchaseItem(ProductItemEntity productItemEntity) {

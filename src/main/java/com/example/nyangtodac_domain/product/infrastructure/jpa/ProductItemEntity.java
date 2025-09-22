@@ -2,6 +2,7 @@ package com.example.nyangtodac_domain.product.infrastructure.jpa;
 
 import com.example.nyangtodac_domain.cat.infrastructure.jpa.DisplayImage;
 import com.example.nyangtodac_domain.cat.infrastructure.jpa.EquipSlot;
+import com.example.nyangtodac_domain.product.domain.ProductItem;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -33,4 +34,8 @@ public class ProductItemEntity {
 
     @Embedded
     private DisplayImage displayImage;
+
+    public ProductItem toDomain() {
+        return new ProductItem(id, name, price, category, displayImage);
+    }
 }

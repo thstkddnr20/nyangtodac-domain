@@ -1,7 +1,6 @@
 package com.example.nyangtodac_domain.cat.domain;
 
 import com.example.nyangtodac_domain.cat.infrastructure.jpa.EquipSlot;
-import com.example.nyangtodac_domain.cat.infrastructure.jpa.ItemEntity;
 
 import java.util.List;
 import java.util.Map;
@@ -11,24 +10,23 @@ import java.util.stream.Collectors;
 //domain service? policy?
 public class EquippedItems {
 
-    private final Map<EquipSlot, ItemEntity> equippedItems;
+    private final Map<EquipSlot, Item> equippedItems;
 
-    public EquippedItems(List<ItemEntity> itemEntities) {
-        this.equippedItems = itemEntities.stream().filter(ItemEntity::isEquipped)
-            .collect(Collectors.toMap(ItemEntity::getSlot, Function.identity()));
+    public EquippedItems(List<Item> items) {
+        this.equippedItems = items.stream().filter(Item::isEquipped)
+            .collect(Collectors.toMap(Item::getSlot, Function.identity()));
     }
 
-    public void equip(ItemEntity itemEntity) {
-        //파라미터로 들어온 item은 이미 Cat이 가진 item이라고 검증이 된 상태
-        equippedItems.remove(itemEntity.getSlot());
-        equippedItems.put(itemEntity.getSlot(), itemEntity);
+    public void equip(Item item) {
+        equippedItems.remove(item.getSlot());
+        equippedItems.put(item.getSlot(), item);
     }
 
-    public void unEquip(ItemEntity itemEntity) {
-        equippedItems.remove(itemEntity.getSlot());
+    public void unEquip(Item item) {
+        equippedItems.remove(item.getSlot());
     }
 
-    public List<ItemEntity> getEquippedItems() {
+    public List<Item> getEquippedItems() {
         return equippedItems.values().stream().toList();
     }
 }

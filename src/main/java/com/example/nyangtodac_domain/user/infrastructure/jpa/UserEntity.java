@@ -1,5 +1,6 @@
 package com.example.nyangtodac_domain.user.infrastructure.jpa;
 
+import com.example.nyangtodac_domain.user.domain.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -37,6 +38,10 @@ public class UserEntity {
         this.email = email;
         this.point = point;
         this.refreshToken = refreshToken;
+    }
+
+    public User toDomain() {
+        return new User(id,  email, name, point, refreshToken);
     }
 
     public static UserEntity of(String name, String email) {

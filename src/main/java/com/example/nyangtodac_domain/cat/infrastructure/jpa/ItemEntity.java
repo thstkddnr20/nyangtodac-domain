@@ -1,5 +1,6 @@
 package com.example.nyangtodac_domain.cat.infrastructure.jpa;
 
+import com.example.nyangtodac_domain.cat.domain.Item;
 import com.example.nyangtodac_domain.common.infrastructure.jpa.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -55,6 +56,10 @@ public class ItemEntity extends BaseEntity {
 
     public ItemEntity(Long productId) {
         this.productId = productId;
+    }
+
+    public Item toDomain() {
+        return new Item(id, productId, name, slot, equipped);
     }
 
     @Override
