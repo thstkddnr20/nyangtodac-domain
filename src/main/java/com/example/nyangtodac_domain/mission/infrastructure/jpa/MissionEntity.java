@@ -1,8 +1,10 @@
 package com.example.nyangtodac_domain.mission.infrastructure.jpa;
 
-import com.example.nyangtodac_domain.mission.infrastructure.jpa.tag.MissionTag;
-import jakarta.persistence.AttributeOverride;
-import jakarta.persistence.AttributeOverrides;
+import com.example.nyangtodac_domain.mission.domain.Mission;
+import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
+import com.example.nyangtodac_domain.mission.domain.MissionCount;
+import com.example.nyangtodac_domain.mission.domain.MissionScore;
+import com.example.nyangtodac_domain.mission.domain.MissionTag;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -36,16 +38,7 @@ public class MissionEntity {
     @Column(name = "mission_level", nullable = false)
     private Integer missionLevel;
 
-    //??????
     @Embedded
-    @AttributeOverrides({
-        @AttributeOverride(name = "sentimentScore", column = @Column(nullable = false)),
-        @AttributeOverride(name = "energyScore", column = @Column(nullable = false)),
-        @AttributeOverride(name = "cognitiveScore", column = @Column(nullable = false)),
-        @AttributeOverride(name = "relationshipScore", column = @Column(nullable = false)),
-        @AttributeOverride(name = "stressScore", column = @Column(nullable = false)),
-        @AttributeOverride(name = "employmentScore", column = @Column(nullable = false))
-    })
     private MissionScore missionScore;
 
     @Embedded
@@ -57,12 +50,26 @@ public class MissionEntity {
     protected MissionEntity() {
     }
 
-    public MissionEntity(String content, MissionCategoryEnum category, Integer missionLevel,
-                         MissionScore missionScore) {
+    private MissionEntity(Long id, String content, MissionCategoryEnum category,
+        Integer missionLevel,
+        MissionScore missionScore, MissionCount missionCount, List<MissionTag> missionTags) {
+        this.id = id;
         this.content = content;
         this.category = category;
         this.missionLevel = missionLevel;
         this.missionScore = missionScore;
-        this.missionCount = new MissionCount();
+        this.missionCount = missionCount;
+        this.missionTags = missionTags;
+    }
+
+    public static MissionEntity fromModel(Mission mission) {
+        return new MissionEntity(mission.getId(), mission.getContent(), mission.getCategory(),
+            mission.getMissionLevel(), mission.getMissionScore(), mission.getMissionCount(),
+            mission.getTags());
+    }
+
+    public Mission toModel() {
+        return new Mission(id, content, category, missionLevel, missionScore, missionCount,
+            missionTags);
     }
 }

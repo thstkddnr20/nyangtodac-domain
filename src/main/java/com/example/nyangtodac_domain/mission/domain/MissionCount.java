@@ -1,4 +1,4 @@
-package com.example.nyangtodac_domain.mission.infrastructure.jpa;
+package com.example.nyangtodac_domain.mission.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -13,8 +13,6 @@ public class MissionCount {
 
     @Column(nullable = false)
     private Integer completionCount;
-
-
 
     public MissionCount() {
         this.exposureCount = 0;

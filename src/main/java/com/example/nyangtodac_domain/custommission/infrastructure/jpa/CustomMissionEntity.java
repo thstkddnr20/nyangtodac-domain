@@ -1,6 +1,6 @@
 package com.example.nyangtodac_domain.custommission.infrastructure.jpa;
 
-import com.example.nyangtodac_domain.mission.infrastructure.jpa.MissionCategoryEnum;
+import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
 import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

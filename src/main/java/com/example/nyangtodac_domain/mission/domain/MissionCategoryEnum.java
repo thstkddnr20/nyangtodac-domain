@@ -1,4 +1,4 @@
-package com.example.nyangtodac_domain.mission.infrastructure.jpa;
+package com.example.nyangtodac_domain.mission.domain;
 
 public enum MissionCategoryEnum {
     REFRESH,        // 리프레시

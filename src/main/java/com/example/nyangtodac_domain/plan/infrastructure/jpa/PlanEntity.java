@@ -1,7 +1,8 @@
 package com.example.nyangtodac_domain.plan.infrastructure.jpa;
 
 import com.example.nyangtodac_domain.common.infrastructure.jpa.BaseEntity;
-import com.example.nyangtodac_domain.mission.infrastructure.jpa.MissionCategoryEnum;
+import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
+import com.example.nyangtodac_domain.plan.domain.Plan;
 import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,6 +33,9 @@ public class PlanEntity extends BaseEntity {
     private UserEntity userEntity;
 
     @Column(nullable = false)
+    private Long missionId;
+
+    @Column(nullable = false)
     private String content;
 
     @Column(nullable = false)
@@ -43,10 +47,24 @@ public class PlanEntity extends BaseEntity {
     protected PlanEntity() {
     }
 
-    public PlanEntity(UserEntity userEntity, String content, MissionCategoryEnum category) {
+    public PlanEntity(Long id, UserEntity userEntity, Long missionId, String content,
+        MissionCategoryEnum category, Boolean isDone) {
+        this.id = id;
         this.userEntity = userEntity;
+        this.missionId = missionId;
         this.content = content;
         this.category = category;
+        this.isDone = isDone;
+    }
+
+    public static PlanEntity fromModel(Plan plan) {
+        return new PlanEntity(plan.getId(), UserEntity.fromModel(plan.getUser()),
+            plan.getMissionId(), plan.getContent(),
+            plan.getCategory(), plan.isDone());
+    }
+
+    public Plan toModel() {
+        return new Plan(id, userEntity.toModel(), missionId, content, category, isDone);
     }
 
     public void updateDone(Boolean done) {

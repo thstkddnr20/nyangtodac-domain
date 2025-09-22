@@ -1,4 +1,4 @@
-package com.example.nyangtodac_domain.mission.infrastructure.jpa;
+package com.example.nyangtodac_domain.custommission.infrastructure.jpa;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 @Embeddable
-public class MissionScore {
+public class CustomMissionScore {
 
     @Column
     private Integer sentimentScore;

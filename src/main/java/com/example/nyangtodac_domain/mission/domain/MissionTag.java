@@ -1,4 +1,4 @@
-package com.example.nyangtodac_domain.mission.infrastructure.jpa.tag;
+package com.example.nyangtodac_domain.mission.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

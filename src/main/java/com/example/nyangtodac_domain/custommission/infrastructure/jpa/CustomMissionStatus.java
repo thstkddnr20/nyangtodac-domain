@@ -1,6 +1,5 @@
 package com.example.nyangtodac_domain.custommission.infrastructure.jpa;
 
-import com.example.nyangtodac_domain.mission.infrastructure.jpa.MissionScore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -26,7 +25,7 @@ public class CustomMissionStatus {
     private CustomMissionEntity customMissionEntity;
 
     @Embedded
-    private MissionScore missionScore;
+    private CustomMissionScore missionScore;
 
     @Column(nullable = false)
     private Integer level;

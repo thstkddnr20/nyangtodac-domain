@@ -1,0 +1,48 @@
+package com.example.nyangtodac_domain.plan.domain;
+
+import com.example.nyangtodac_domain.mission.domain.Mission;
+import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
+import com.example.nyangtodac_domain.user.domain.User;
+import lombok.Getter;
+
+@Getter
+public class Plan {
+
+    private Long id;
+    private User user;
+    private Long missionId;
+    private String content;
+    private MissionCategoryEnum category;
+    private boolean isDone;
+
+    public Plan(Long id, User user, Long missionId, String content, MissionCategoryEnum category,
+        boolean isDone) {
+        this.id = id;
+        this.user = user;
+        this.missionId = missionId;
+        this.content = content;
+        this.category = category;
+        this.isDone = isDone;
+    }
+
+    public Plan(Mission mission, User user) {
+        this(null, user, mission.getId(), mission.getContent(), mission.getCategory(), false);
+    }
+
+    public boolean hasSameMission(Mission mission) {
+        if (mission == null) {
+            return false;
+        }
+        return this.missionId != null && this.missionId.equals(mission.getId());
+    }
+
+    public void updateDone(boolean isDone) {
+        this.isDone = isDone;
+    }
+
+    public void validateUser(User user) {
+        if (!this.user.equals(user)) {
+            throw new RuntimeException("본인의 계획만 수정 또는 삭제할 수 있습니다.");
+        }
+    }
+}
