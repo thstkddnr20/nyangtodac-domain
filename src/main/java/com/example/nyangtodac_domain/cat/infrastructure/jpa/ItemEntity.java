@@ -54,12 +54,21 @@ public class ItemEntity extends BaseEntity {
     protected ItemEntity() {
     }
 
-    public ItemEntity(Long productId) {
+    private ItemEntity(Long id, Long productId, String name, EquipSlot slot, boolean equipped) {
+        this.id = id;
         this.productId = productId;
+        this.name = name;
+        this.slot = slot;
+        this.equipped = equipped;
     }
 
-    public Item toDomain() {
+    public Item toModel() {
         return new Item(id, productId, name, slot, equipped);
+    }
+
+    public static ItemEntity fromModel(Item item) {
+        return new ItemEntity(item.getId(), item.getProductId(), item.getName(), item.getSlot(),
+            item.isEquipped());
     }
 
     @Override

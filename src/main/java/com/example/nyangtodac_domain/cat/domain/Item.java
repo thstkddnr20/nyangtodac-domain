@@ -1,6 +1,7 @@
 package com.example.nyangtodac_domain.cat.domain;
 
 import com.example.nyangtodac_domain.cat.infrastructure.jpa.EquipSlot;
+import java.util.Objects;
 import lombok.Getter;
 
 @Getter
@@ -21,5 +22,28 @@ public class Item {
 
     public Item(Long productId,  String name, EquipSlot slot, boolean equipped) {
         this(null, productId, name, slot, equipped);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Item item = (Item) o;
+
+        return Objects.equals(id, item.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id != null ? id.hashCode() : 0;
+    }
+
+    public void equip(boolean equipped) {
+        this.equipped = equipped;
     }
 }

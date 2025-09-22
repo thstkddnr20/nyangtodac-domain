@@ -18,12 +18,17 @@ public class EquippedItems {
     }
 
     public void equip(Item item) {
-        equippedItems.remove(item.getSlot());
+        Item remove = equippedItems.remove(item.getSlot());
+        if (remove != null) {
+            remove.equip(false);
+        }
+        item.equip(true);
         equippedItems.put(item.getSlot(), item);
     }
 
     public void unEquip(Item item) {
-        equippedItems.remove(item.getSlot());
+        Item remove = equippedItems.remove(item.getSlot());
+        remove.equip(false);
     }
 
     public List<Item> getEquippedItems() {

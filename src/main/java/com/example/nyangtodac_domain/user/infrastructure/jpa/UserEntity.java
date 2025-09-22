@@ -33,36 +33,21 @@ public class UserEntity {
     @Column(nullable = false)
     private String refreshToken;
 
-    private UserEntity(String name, String email, Integer point, String refreshToken) {
+    private UserEntity(Long id, String name, String email, Integer point, String refreshToken) {
+        this.id = id;
         this.name = name;
         this.email = email;
         this.point = point;
         this.refreshToken = refreshToken;
     }
 
-    public User toDomain() {
+    public User toModel() {
         return new User(id,  email, name, point, refreshToken);
     }
 
-    public static UserEntity of(String name, String email) {
-        return new UserEntity(name, email, 0, "");
-    }
-
-    public UserEntity update(String name) {
-        this.name = name;
-        return this;
-    }
-
-    public void spendPoints(Integer point) {
-        this.point -= point;
-    }
-
-    public void earnPoints(Integer point) {
-        this.point += point;
-    }
-
-    public void updateRefreshToken(String refreshToken) {
-        this.refreshToken = refreshToken;
+    public static UserEntity fromModel(User user) {
+        return new UserEntity(user.getId(), user.getName(), user.getEmail(), user.getPoint(),
+            user.getRefreshToken());
     }
     
 }
