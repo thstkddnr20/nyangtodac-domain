@@ -1,7 +1,5 @@
 package com.example.nyangtodac_domain.cat.domain;
 
-import com.example.nyangtodac_domain.cat.infrastructure.jpa.EquipSlot;
-
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;

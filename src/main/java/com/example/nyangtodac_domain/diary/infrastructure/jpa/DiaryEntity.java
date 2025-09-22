@@ -1,9 +1,11 @@
 package com.example.nyangtodac_domain.diary.infrastructure.jpa;
 
 import com.example.nyangtodac_domain.common.infrastructure.jpa.BaseEntity;
+import com.example.nyangtodac_domain.diary.domain.Diary;
+import com.example.nyangtodac_domain.diary.domain.EmotionEnum;
+import com.example.nyangtodac_domain.diary.domain.Feedback;
 import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -36,19 +38,27 @@ public class DiaryEntity extends BaseEntity {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Embedded
-    private Feedback feedback;
+    @Column
+    private String feedback;
 
     protected DiaryEntity() {
     }
 
-    public DiaryEntity(UserEntity author, EmotionEnum emotion, String content) {
+    private DiaryEntity(Long id, UserEntity author, EmotionEnum emotion, String content,
+        String feedback) {
+        this.id = id;
         this.author = author;
         this.emotion = emotion;
         this.content = content;
+        this.feedback = feedback;
     }
 
-    public void addFeedback(String comment) {
-        this.feedback = new Feedback(comment);
+    public Diary toModel() {
+        return new Diary(id, author.toModel(), emotion, content, new Feedback(feedback), getCreatedAt());
+    }
+
+    public static DiaryEntity fromModel(Diary diary) {
+        return new DiaryEntity(diary.getId(), UserEntity.fromModel(diary.getAuthor()), diary.getEmotion(),
+            diary.getContent(), diary.getFeedback().getAsString());
     }
 }
