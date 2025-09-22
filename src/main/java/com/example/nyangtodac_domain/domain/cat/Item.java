@@ -40,12 +40,15 @@ public class Item extends BaseEntity {
     @Column(nullable = false)
     private Long productId;
 
+    @Column(nullable = false)
+    private String name;
+
     //이건 뭐람
     @Column(nullable = false)
     private EquipSlot slot;
 
     @Column(nullable = false)
-    private boolean isUsed;
+    private boolean equipped;
 
     protected Item() {
     }
@@ -71,5 +74,9 @@ public class Item extends BaseEntity {
     @Override
     public int hashCode() {
         return id != null ? id.hashCode() : 0;
+    }
+
+    public void equip(boolean equipped) {
+        this.equipped = equipped;
     }
 }

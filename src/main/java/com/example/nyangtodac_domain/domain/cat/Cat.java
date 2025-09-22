@@ -13,6 +13,9 @@ import jakarta.persistence.OneToOne;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import lombok.Getter;
 
 @Entity
@@ -62,6 +65,21 @@ public class Cat {
 
         items.add(item);
         return item;
+    }
+
+    public Item getItem(Long itemId) {
+        return items.stream().filter(i -> i.getId().equals(itemId)).findFirst().orElse(null);
+    }
+
+    public void applyEquippedItems(EquippedItems equippedItems) {
+        Set<Long> equippedIds = equippedItems.getEquippedItems()
+                .stream()
+                .map(Item::getId)
+                .collect(Collectors.toSet());
+
+        for (Item owned : this.items) {
+            owned.equip(equippedIds.contains(owned.getId()));
+        }
     }
 
     public void rename(String name) {

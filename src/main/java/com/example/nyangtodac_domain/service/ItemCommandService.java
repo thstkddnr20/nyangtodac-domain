@@ -1,9 +1,11 @@
 package com.example.nyangtodac_domain.service;
 
 import com.example.nyangtodac_domain.domain.cat.Cat;
+import com.example.nyangtodac_domain.domain.cat.EquippedItems;
 import com.example.nyangtodac_domain.domain.cat.Item;
 import com.example.nyangtodac_domain.domain.product.ProductItem;
 import com.example.nyangtodac_domain.domain.user.User;
+import com.example.nyangtodac_domain.dto.EquipItemRequest;
 import com.example.nyangtodac_domain.repository.CatRepository;
 import com.example.nyangtodac_domain.repository.ProductItemRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,33 +26,24 @@ public class ItemCommandService {
         cat.purchaseItem(product);
     }
 
-//    public void setItemEquipped(EquipItemRequest request, Long id, User user) {
-//        Cat cat = getCatById(user.getId());
-//
-//        List<OwnedItem> ownedItems = cat.getItems();
-//        OwnedItem ownedItem = ownedItems.stream()
-//            .filter(oi -> oi.getId().equals(id))
-//            .findFirst()
-//            .orElseThrow(() -> new RuntimeException("아이템을 소유하고 있지 않습니다."));
-//
-//        if (request.getIsUsed()) {
-//            cat.equip(ownedItem);
-//        } else {
-//            cat.unEquip(ownedItem);
-//        }
-//    }
-//
-//    public void registerItem(CreateItemRequest request) {
-//        Item item = new Item(
-//            request.getName(),
-//            request.getPrice(),
-//            request.getCategory(),
-//            request.getImageUrl(),
-//            request.getOffsetX(),
-//            request.getOffsetY()
-//        );
-//        productRepository.save(item);
-//    }
+    public void setItemEquipped(EquipItemRequest request, Long itemId, User user) {
+        Cat cat = getCatById(user.getId());
+
+        Item item = cat.getItem(itemId);
+        if (item == null) {
+            throw new RuntimeException("아이템을 소유하고 있지 않습니다.");
+        }
+
+        //착용하지 않은 아이템은?
+        EquippedItems equippedItems = new EquippedItems(cat.getItems());
+        if (request.getIsUsed()) {
+            equippedItems.equip(item);
+        } else {
+            equippedItems.unEquip(item);
+        }
+
+        cat.applyEquippedItems(equippedItems);
+    }
 
     private Cat getCatById(Long id) {
         return catRepository.findById(id)
