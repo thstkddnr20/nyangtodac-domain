@@ -1,5 +1,6 @@
 package com.example.nyangtodac_domain.cat.infrastructure.jpa;
 
+import com.example.nyangtodac_domain.cat.domain.EquipSlot;
 import com.example.nyangtodac_domain.cat.domain.Item;
 import com.example.nyangtodac_domain.common.infrastructure.jpa.BaseEntity;
 import jakarta.persistence.Column;

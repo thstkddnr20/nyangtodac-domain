@@ -1,7 +1,7 @@
 package com.example.nyangtodac_domain.product.infrastructure.jpa;
 
 import com.example.nyangtodac_domain.cat.infrastructure.jpa.DisplayImage;
-import com.example.nyangtodac_domain.cat.infrastructure.jpa.EquipSlot;
+import com.example.nyangtodac_domain.cat.domain.EquipSlot;
 import com.example.nyangtodac_domain.product.domain.ProductItem;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
