@@ -38,12 +38,11 @@ public class CatEntity {
     protected CatEntity() {
     }
 
-    private CatEntity(Cat cat) {
-        this.id = cat.getId();
-        this.userEntity = UserEntity.fromModel(cat.getOwner());
-        this.name = cat.getName();
-        List<Item> items = cat.getItems();
-        this.itemEntities = items.stream().map(ItemEntity::fromModel).toList();
+    private CatEntity(Long id, UserEntity userEntity, String name, List<ItemEntity> itemEntities) {
+        this.id = id;
+        this.userEntity = userEntity;
+        this.name = name;
+        this.itemEntities = itemEntities;
     }
 
     public Cat toModel() {
@@ -52,7 +51,8 @@ public class CatEntity {
     }
 
     public static CatEntity fromModel(Cat cat) {
-        return new CatEntity(cat);
+        return new CatEntity(cat.getId(), UserEntity.fromModel(cat.getOwner()), cat.getName(),
+            cat.getItems().stream().map(ItemEntity::fromModel).toList());
     }
 
 }
