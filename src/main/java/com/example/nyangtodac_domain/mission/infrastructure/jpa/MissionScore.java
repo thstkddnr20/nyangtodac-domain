@@ -1,0 +1,29 @@
+package com.example.nyangtodac_domain.mission.infrastructure.jpa;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import lombok.Getter;
+
+@Getter
+@Embeddable
+public class MissionScore {
+
+    @Column
+    private Integer sentimentScore;
+
+    @Column
+    private Integer energyScore;
+
+    @Column
+    private Integer cognitiveScore;
+
+    @Column
+    private Integer relationshipScore;
+
+    @Column
+    private Integer stressScore;
+
+    @Column
+    private Integer employmentScore;
+
+}
