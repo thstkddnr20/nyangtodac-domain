@@ -2,8 +2,9 @@ package com.example.nyangtodac_domain.plan.domain;
 
 import com.example.nyangtodac_domain.mission.domain.Mission;
 import com.example.nyangtodac_domain.user.domain.User;
-import java.util.List;
 import lombok.Getter;
+
+import java.util.List;
 
 @Getter
 public class TodayPlans {
@@ -18,7 +19,7 @@ public class TodayPlans {
 
     public void addMission(Mission mission) {
         validateMissionExist(mission);
-        plans.add(new Plan(mission, user));
+        plans.add(mission.toPlan(user));
     }
 
     public void updateDone(Long planId, boolean isDone) {
@@ -36,7 +37,7 @@ public class TodayPlans {
     }
 
     private void validateMissionExist(Mission mission) {
-        if (plans.stream().anyMatch(p -> p.hasSameMission(mission))) {
+        if (plans.stream().filter(p -> !p.isDone()).anyMatch(p -> p.hasSameMission(mission))) {
             throw new RuntimeException("이미 미션이 오늘의 계획에 존재합니다.");
         }
     }

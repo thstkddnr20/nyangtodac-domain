@@ -5,7 +5,6 @@ import com.example.nyangtodac_domain.cat.domain.Cat;
 import com.example.nyangtodac_domain.product.domain.ProductItem;
 import com.example.nyangtodac_domain.product.infrastructure.ProductItemRepository;
 import com.example.nyangtodac_domain.user.domain.User;
-import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,8 +23,8 @@ public class ItemCommandService {
         cat.purchaseItem(product);
     }
 
-    public void setItemEquipped(EquipItemRequest request, Long itemId, UserEntity userEntity) {
-        Cat cat = getCatById(userEntity.getId());
+    public void setItemEquipped(EquipItemRequest request, Long itemId, User user) {
+        Cat cat = getCatById(user.getId());
 
         if (request.getIsUsed()) {
             cat.equip(itemId);

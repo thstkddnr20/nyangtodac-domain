@@ -2,6 +2,7 @@ package com.example.nyangtodac_domain.plan.service;
 
 import com.example.nyangtodac_domain.mission.domain.Mission;
 import com.example.nyangtodac_domain.mission.service.MissionRepository;
+import com.example.nyangtodac_domain.plan.controller.dto.PlanCreateRequest;
 import com.example.nyangtodac_domain.plan.domain.TodayPlans;
 import com.example.nyangtodac_domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
@@ -16,8 +17,8 @@ public class PlanService {
     private final PlanRepository planRepository;
     private final MissionRepository missionRepository;
 
-    public void addMissionToPlan(Long missionId, User user) {
-        Mission mission = getMissionById(missionId);
+    public void addMissionToPlan(PlanCreateRequest request, User user) {
+        Mission mission = missionRepository.findByIdAndType(request.getMissionId(), request.getMissionType()).orElseThrow(() -> new RuntimeException("Mission Not Found"));
         TodayPlans todayPlans = planRepository.findTodayPlans(user);
         todayPlans.addMission(mission);
         planRepository.saveAll(todayPlans.getPlans());
@@ -33,11 +34,6 @@ public class PlanService {
         TodayPlans todayPlans = planRepository.findTodayPlans(user);
         todayPlans.deletePlan(planId);
         planRepository.saveAll(todayPlans.getPlans());
-    }
-
-    private Mission getMissionById(Long missionId) {
-        return missionRepository.findById(missionId)
-            .orElseThrow(() -> new RuntimeException("미션이 존재하지 않습니다."));
     }
 
 }

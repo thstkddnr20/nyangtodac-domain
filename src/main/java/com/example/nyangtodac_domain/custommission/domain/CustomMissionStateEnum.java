@@ -1,4 +1,4 @@
-package com.example.nyangtodac_domain.custommission.infrastructure.jpa;
+package com.example.nyangtodac_domain.custommission.domain;
 
 public enum CustomMissionStateEnum {
     WAITING,    // 필터 대기 상태

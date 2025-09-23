@@ -1,5 +1,7 @@
 package com.example.nyangtodac_domain.custommission.infrastructure.jpa;
 
+import com.example.nyangtodac_domain.custommission.domain.CustomMission;
+import com.example.nyangtodac_domain.custommission.domain.CustomMissionStateEnum;
 import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
 import com.example.nyangtodac_domain.user.infrastructure.jpa.UserEntity;
 import jakarta.persistence.Column;
@@ -45,5 +47,20 @@ public class CustomMissionEntity {
     protected CustomMissionEntity() {
     }
 
+    private CustomMissionEntity(Long id, UserEntity author, String content, MissionCategoryEnum category, CustomMissionStateEnum state) {
+        this.id = id;
+        this.author = author;
+        this.content = content;
+        this.category = category;
+        this.state = state;
+    }
+
+    public static CustomMissionEntity fromModel(CustomMission customMission) {
+        return new CustomMissionEntity(customMission.getId(), UserEntity.fromModel(customMission.getAuthor()), customMission.getContent(), customMission.getCategory(), customMission.getState());
+    }
+
+    public CustomMission toModel() {
+        return new CustomMission(id, content, category, author.toModel(), state);
+    }
 
 }
