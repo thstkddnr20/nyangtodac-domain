@@ -1,7 +1,8 @@
 package com.example.nyangtodac_domain.mission.domain;
 
-import java.util.List;
 import lombok.Getter;
+
+import java.util.List;
 
 @Getter
 public class Mission {
@@ -13,8 +14,7 @@ public class Mission {
     private MissionCount missionCount;
     private List<MissionTag> tags;
 
-    public Mission(Long id, String content, MissionCategoryEnum category, Integer missionLevel,
-        MissionScore missionScore, MissionCount missionCount, List<MissionTag> tags) {
+    public Mission(Long id, String content, MissionCategoryEnum category, Integer missionLevel, MissionScore missionScore, MissionCount missionCount, List<MissionTag> tags) {
         this.id = id;
         this.content = content;
         this.category = category;

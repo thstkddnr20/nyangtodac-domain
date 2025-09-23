@@ -2,9 +2,7 @@ package com.example.nyangtodac_domain.mission.infrastructure.jpa;
 
 import com.example.nyangtodac_domain.mission.domain.Mission;
 import com.example.nyangtodac_domain.mission.domain.MissionCategoryEnum;
-import com.example.nyangtodac_domain.mission.domain.MissionCount;
-import com.example.nyangtodac_domain.mission.domain.MissionScore;
-import com.example.nyangtodac_domain.mission.domain.MissionTag;
+import com.example.nyangtodac_domain.mission.infrastructure.jpa.tag.MissionTagEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -39,37 +37,37 @@ public class MissionEntity {
     private Integer missionLevel;
 
     @Embedded
-    private MissionScore missionScore;
+    private MissionScoreEmbeddable missionScoreEmbeddable;
 
     @Embedded
-    private MissionCount missionCount;
+    private MissionCountEmbeddable missionCountEmbeddable;
 
     @OneToMany
-    private List<MissionTag> missionTags = new ArrayList<>();
+    private List<MissionTagEntity> missionTagEntities = new ArrayList<>();
 
     protected MissionEntity() {
     }
 
     private MissionEntity(Long id, String content, MissionCategoryEnum category,
-        Integer missionLevel,
-        MissionScore missionScore, MissionCount missionCount, List<MissionTag> missionTags) {
+                          Integer missionLevel,
+                          MissionScoreEmbeddable missionScoreEmbeddable, MissionCountEmbeddable missionCountEmbeddable, List<MissionTagEntity> missionTagEntities) {
         this.id = id;
         this.content = content;
         this.category = category;
         this.missionLevel = missionLevel;
-        this.missionScore = missionScore;
-        this.missionCount = missionCount;
-        this.missionTags = missionTags;
+        this.missionScoreEmbeddable = missionScoreEmbeddable;
+        this.missionCountEmbeddable = missionCountEmbeddable;
+        this.missionTagEntities = missionTagEntities;
     }
 
     public static MissionEntity fromModel(Mission mission) {
         return new MissionEntity(mission.getId(), mission.getContent(), mission.getCategory(),
-            mission.getMissionLevel(), mission.getMissionScore(), mission.getMissionCount(),
-            mission.getTags());
+            mission.getMissionLevel(), MissionScoreEmbeddable.fromModel(mission.getMissionScore()), MissionCountEmbeddable.fromModel(mission.getMissionCount()),
+            mission.getTags().stream().map(MissionTagEntity::fromModel).toList());
     }
 
     public Mission toModel() {
-        return new Mission(id, content, category, missionLevel, missionScore, missionCount,
-            missionTags);
+        return new Mission(id, content, category, missionLevel, missionScoreEmbeddable.toModel(), missionCountEmbeddable.toModel(),
+                missionTagEntities.stream().map(MissionTagEntity::toModel).toList());
     }
 }

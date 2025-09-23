@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "tag")
 //미션의 태그 목록이 정의되어 있는 공간
-public class Tag {
+public class TagEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,7 +19,7 @@ public class Tag {
     @Column(nullable = false)
     private String name;
 
-    protected Tag() {
+    protected TagEntity() {
     }
 
 }
